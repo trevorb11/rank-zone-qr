@@ -1,0 +1,18 @@
+# Claude Computer Use Demo - Python Dependencies
+
+# Core API
+anthropic>=0.40.0
+
+# Computer control
+pyautogui>=0.9.54
+pynput>=1.7.6
+python-xlib>=0.33
+
+# Image processing
+Pillow>=10.0.0
+
+# Web interface
+streamlit>=1.28.0
+
+# Utilities
+python-dotenv>=1.0.0

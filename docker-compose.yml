@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  claude-computer-use:
+    build: .
+    container_name: claude-computer-use
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - WIDTH=${WIDTH:-1024}
+      - HEIGHT=${HEIGHT:-768}
+      - MODEL=${MODEL:-claude-sonnet-4-5}
+    ports:
+      - "5900:5900"   # VNC
+      - "8501:8501"   # Streamlit
+      - "6080:6080"   # noVNC (if configured)
+      - "8080:8080"   # HTTP server (if configured)
+    volumes:
+      - anthropic-data:/home/computeruse/.anthropic
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    cap_add:
+      - SYS_ADMIN
+
+volumes:
+  anthropic-data:
+    driver: local
